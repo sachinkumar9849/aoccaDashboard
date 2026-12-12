@@ -40,8 +40,8 @@ const CaFoundationList: React.FC = () => {
 
   const { data, isLoading, isError, error } = useQuery<NewsBlog[]>({
     queryKey: ['routine-ca-final-list'],
-    queryFn: async () => {
-      const response = await apiClient.request<ApiResponse>('/classes?type=CA-Final');
+    queryFn: async ({ signal }) => {
+      const response = await apiClient.request<ApiResponse>('/classes?type=CA-Final', { signal });
       console.log("sachin", response)
       return response.data;
     }
@@ -115,7 +115,7 @@ const CaFoundationList: React.FC = () => {
                   </td>
                   <td className="py-3 px-6">
                     <div className="flex gap-2">
-                      <Link href={`/routine-ca-final/${item.id}`} className="p-1 text-blue-500 hover:text-blue-700" title="Edit">
+                      <Link href={`/routine-ca-final/${item.id}`} prefetch={false} className="p-1 text-blue-500 hover:text-blue-700" title="Edit">
                         <Edit size={18} />
                       </Link>
 
@@ -125,6 +125,7 @@ const CaFoundationList: React.FC = () => {
                       <Link
                         style={{ lineHeight: "13px" }}
                         href={`/student-class?session=${item.session}&type=${item.type}&classId=${item.id}`}
+                        prefetch={false}
                         className="bg-[#0d57a0] text-white rounded-md px-3 h-[21px] leading-[21px]  p-1 text-black hover:text-black text-[13px] btnClass"
                         title="View"
                       >

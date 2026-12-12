@@ -187,9 +187,10 @@ export const apiClient = {
   /* ---------------------------------------------------------------- */
 
   /** All configured archive rows. Slugs never saved yet are simply absent. */
-  getArchiveSeoList: async () => {
+  getArchiveSeoList: async (signal?: AbortSignal) => {
     return apiClient.request("/seo/archive", {
       method: "GET",
+      signal,
     });
   },
 
@@ -216,16 +217,18 @@ export const apiClient = {
   /* Popup Banner Images (Header Popup)                               */
   /* ---------------------------------------------------------------- */
 
-  getPopups: async (status?: string) => {
+  getPopups: async (status?: string, signal?: AbortSignal) => {
     const query = status ? `?status=${status}` : "";
     return apiClient.request<PopupItem[]>(`/popups${query}`, {
       method: "GET",
+      signal,
     });
   },
 
-  getPopupById: async (id: string | number) => {
+  getPopupById: async (id: string | number, signal?: AbortSignal) => {
     return apiClient.request<PopupItem>(`/popups/${id}`, {
       method: "GET",
+      signal,
     });
   },
 
@@ -263,9 +266,10 @@ export const apiClient = {
   /* Company Settings (Contact Info & Social Media Links)             */
   /* ---------------------------------------------------------------- */
 
-  getCompanySettings: async () => {
+  getCompanySettings: async (signal?: AbortSignal) => {
     return apiClient.request<CompanySetting>("/company-settings", {
       method: "GET",
+      signal,
     });
   },
 

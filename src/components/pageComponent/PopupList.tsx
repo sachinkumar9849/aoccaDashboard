@@ -19,7 +19,7 @@ const PopupList: React.FC = () => {
 
   const { data, isLoading, isError, error } = useQuery<PopupItem[]>({
     queryKey: ["popups-list"],
-    queryFn: () => apiClient.getPopups(),
+    queryFn: ({ signal }) => apiClient.getPopups(undefined, signal),
   });
 
   const deleteMutation = useMutation({
@@ -252,6 +252,7 @@ const PopupList: React.FC = () => {
                         <div className="flex items-center justify-end gap-1">
                           <Link
                             href={`/popup-list/${item.id}`}
+                            prefetch={false}
                             className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-md transition-colors"
                             title="Edit Popup"
                           >

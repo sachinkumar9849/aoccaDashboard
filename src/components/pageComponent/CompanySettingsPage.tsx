@@ -49,7 +49,7 @@ const CompanySettingsPage: React.FC = () => {
   // Fetch settings from API
   const { data, isLoading, refetch, isFetching } = useQuery<CompanySetting>({
     queryKey: ["company-settings"],
-    queryFn: () => apiClient.getCompanySettings(),
+    queryFn: ({ signal }) => apiClient.getCompanySettings(signal),
   });
 
   useEffect(() => {

@@ -15,7 +15,9 @@ export default function Providers({ children }: ProvidersProps) {
   const [queryClient] = useState(() => new QueryClient({
     defaultOptions: {
       queries: {
-        staleTime: 0, // ✅ Always refetch when invalidated
+        // Mutations invalidate their queries explicitly; this only avoids refetching
+        // a list that was loaded seconds ago when navigating back to it.
+        staleTime: 30_000,
         refetchOnWindowFocus: false,
       },
     },

@@ -18,7 +18,7 @@ export default function EditSubject() {
 
     const { data: subject, isLoading, isError } = useQuery({
         queryKey: ['subject', id],
-        queryFn: () => apiClient.request<{ code: string; name: string; status: boolean }>(`/subjects/${id}`),
+        queryFn: ({ signal }) => apiClient.request<{ code: string; name: string; status: boolean }>(`/subjects/${id}`, { signal }),
     });
 
     useEffect(() => {

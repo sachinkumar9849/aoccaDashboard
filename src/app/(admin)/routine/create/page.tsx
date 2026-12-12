@@ -78,10 +78,10 @@ const CreateRoutinePage: React.FC = () => {
     // Fetch all classes
     const { data: allClasses, isLoading: classesLoading } = useQuery<ClassItem[]>({
         queryKey: ["all-classes-for-routine"],
-        queryFn: async () => {
+        queryFn: async ({ signal }) => {
             const results = await Promise.all(
                 CLASS_TYPES.map((type) =>
-                    apiClient.request<ClassListResponse>(`/classes?type=${type}&status=true`)
+                    apiClient.request<ClassListResponse>(`/classes?type=${type}&status=true`, { signal })
                 )
             );
             return results.flatMap((r) => r.data);
@@ -121,15 +121,16 @@ const CreateRoutinePage: React.FC = () => {
     // Fetch subjects
     const { data: subjectsData, isLoading: subjectsLoading } = useQuery<SubjectResponse>({
         queryKey: ["subjects-for-routine"],
-        queryFn: () => apiClient.request<SubjectResponse>("/subjects?page=1&limit=100"),
+        queryFn: ({ signal }) => apiClient.request<SubjectResponse>("/subjects?page=1&limit=100", { signal }),
     });
 
     // Fetch teachers
     const { data: teachers, isLoading: teachersLoading } = useQuery<TeacherItem[]>({
         queryKey: ["teachers-for-routine"],
-        queryFn: () =>
+        queryFn: ({ signal }) =>
             apiClient.request<TeacherItem[]>(
-                "/toper-testimonial-team?type=teamTwo&status=published"
+                "/toper-testimonial-team?type=teamTwo&status=published",
+                { signal }
             ),
     });
 

@@ -39,7 +39,7 @@ const NewsBlogList: React.FC = () => {
 
   const { data, isLoading, isError, error } = useQuery<NewsBlog[]>({
     queryKey: ['ca-foundation-list'],
-    queryFn: () => apiClient.request<NewsBlog[]>('/toper-testimonial-team?type=foundation&status=published')
+    queryFn: ({ signal }) => apiClient.request<NewsBlog[]>('/toper-testimonial-team?type=foundation&status=published', { signal })
   });
 
   const deleteMutation = useMutation({
@@ -168,7 +168,7 @@ const NewsBlogList: React.FC = () => {
                   </td>
                   <td className="py-3 px-6">
                     <div className="flex gap-2">
-                      <Link href={`/ca-foundation-list/${item.id}`} className="p-1 text-blue-500 hover:text-blue-700" title="Edit">
+                      <Link href={`/ca-foundation-list/${item.id}`} prefetch={false} className="p-1 text-blue-500 hover:text-blue-700" title="Edit">
                         <Edit size={18} />
                       </Link>
                       <button 

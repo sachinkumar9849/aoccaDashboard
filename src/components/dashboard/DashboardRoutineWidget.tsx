@@ -63,9 +63,10 @@ const DashboardRoutineWidget: React.FC = () => {
 
     const { data: routineRes, isLoading, isError } = useQuery<AdminRoutineResponse>({
         queryKey: ["dashboard-routine", fromDate, toDate],
-        queryFn: () =>
+        queryFn: ({ signal }) =>
             apiClient.request<AdminRoutineResponse>(
-                `/routine/admin?from=${fromDate}&to=${toDate}`
+                `/routine/admin?from=${fromDate}&to=${toDate}`,
+                { signal }
             ),
         enabled: !!fromDate && !!toDate,
     });

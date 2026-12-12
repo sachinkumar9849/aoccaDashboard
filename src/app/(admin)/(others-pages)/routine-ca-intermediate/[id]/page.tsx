@@ -49,7 +49,7 @@ const UpdateClassPage = () => {
   // Fetch class data
   const { data: classData, isLoading } = useQuery<ApiResponse>({
     queryKey: ["class", id],
-    queryFn: () => apiClient.request(`/class-detail/${id}`),
+    queryFn: ({ signal }) => apiClient.request(`/class-detail/${id}`, { signal }),
     enabled: !!id,
   });
 

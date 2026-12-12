@@ -71,13 +71,13 @@ export default function ExamResultsPage() {
     // Fetch Exam Detail to get columns (Subjects)
     const { data: exam, isLoading: isLoadingExam } = useQuery<ExamDetail>({
         queryKey: ['exam', id],
-        queryFn: () => apiClient.request<ExamDetail>(`/exams/${id}`),
+        queryFn: ({ signal }) => apiClient.request<ExamDetail>(`/exams/${id}`, { signal }),
     });
 
     // Fetch Results
     const { data: resultsResponse, isLoading: isLoadingResults } = useQuery<{ data: ExamResult[] }>({
         queryKey: ['examResults', id],
-        queryFn: () => apiClient.request<{ data: ExamResult[] }>(`/exams/${id}/results`),
+        queryFn: ({ signal }) => apiClient.request<{ data: ExamResult[] }>(`/exams/${id}/results`, { signal }),
     });
 
     const results = resultsResponse?.data || [];

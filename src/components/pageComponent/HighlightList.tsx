@@ -39,7 +39,7 @@ const HighlightList: React.FC = () => {
 
   const { data, isLoading, isError, error } = useQuery<NewsBlog[]>({
     queryKey: ['highlight-list'],
-    queryFn: () => apiClient.request<NewsBlog[]>('/toper-testimonial-team?type=highlight')
+    queryFn: ({ signal }) => apiClient.request<NewsBlog[]>('/toper-testimonial-team?type=highlight', { signal })
   });
 
   // delete function 
@@ -159,7 +159,7 @@ const HighlightList: React.FC = () => {
                   </td>
                   <td className="py-3 px-6">
                     <div className="flex gap-2">
-                      <Link href={`/highlight-list/${item.id}`} className="p-1 text-blue-500 hover:text-blue-700" title="Edit">
+                      <Link href={`/highlight-list/${item.id}`} prefetch={false} className="p-1 text-blue-500 hover:text-blue-700" title="Edit">
                         <Edit size={18} />
                       </Link>
                       <button

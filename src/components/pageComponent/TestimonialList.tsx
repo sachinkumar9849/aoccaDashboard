@@ -337,7 +337,7 @@ const TestimonialList: React.FC = () => {
 
   const { data, isLoading, isError, error } = useQuery<NewsBlog[]>({
     queryKey: ['testimonial-list'],
-    queryFn: () => apiClient.request<NewsBlog[]>('/toper-testimonial-team?type=testimonial')
+    queryFn: ({ signal }) => apiClient.request<NewsBlog[]>('/toper-testimonial-team?type=testimonial', { signal })
   });
 
   // delete function 
@@ -471,7 +471,7 @@ const TestimonialList: React.FC = () => {
                   </td>
                   <td className="py-3 px-6">
                     <div className="flex gap-2">
-                      <Link href={`/testimonial-list/${item.id}`} className="p-1 text-blue-500 hover:text-blue-700" title="Edit">
+                      <Link href={`/testimonial-list/${item.id}`} prefetch={false} className="p-1 text-blue-500 hover:text-blue-700" title="Edit">
                         <Edit size={18} />
                       </Link>
                       <button
