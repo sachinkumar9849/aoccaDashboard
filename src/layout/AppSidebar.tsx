@@ -315,6 +315,8 @@ const AppSidebar: React.FC = () => {
             nav.path && (
               <Link
                 href={nav.path}
+                prefetch={false}
+                onClick={(e) => preventSameRouteClick(e, nav.path!)}
                 className={`menu-item group ${isActive(nav.path) ? "menu-item-active" : "menu-item-inactive"
                   }`}
               >
@@ -350,6 +352,8 @@ const AppSidebar: React.FC = () => {
                   <li key={subItem.name}>
                     <Link
                       href={subItem.path}
+                      prefetch={false}
+                      onClick={(e) => preventSameRouteClick(e, subItem.path)}
                       className={`menu-dropdown-item ${isActive(subItem.path)
                         ? "menu-dropdown-item-active"
                         : "menu-dropdown-item-inactive"
@@ -400,6 +404,12 @@ const AppSidebar: React.FC = () => {
 
   // const isActive = (path: string) => path === pathname;
   const isActive = useCallback((path: string) => path === pathname, [pathname]);
+
+  // Clicking the menu item of the page already open would start a redundant
+  // navigation (and refetch); ignore it.
+  const preventSameRouteClick = (e: React.MouseEvent, path: string) => {
+    if (isActive(path)) e.preventDefault();
+  };
 
   useEffect(() => {
     // Check if the current path matches any submenu item

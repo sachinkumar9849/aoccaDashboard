@@ -39,7 +39,7 @@ const TeamListTow: React.FC = () => {
 
   const { data, isLoading, isError, error } = useQuery<NewsBlog[]>({
     queryKey: ['team-list'],
-    queryFn: () => apiClient.request<NewsBlog[]>('/toper-testimonial-team?type=teamTwo')
+    queryFn: ({ signal }) => apiClient.request<NewsBlog[]>('/toper-testimonial-team?type=teamTwo', { signal })
   });
 
   // delete function 
@@ -166,7 +166,7 @@ const TeamListTow: React.FC = () => {
                   </td>
                   <td className="py-3 px-6">
                     <div className="flex gap-2">
-                      <Link href={`/team-list/${item.id}`} className="p-1 text-blue-500 hover:text-blue-700" title="Edit">
+                      <Link href={`/team-list/${item.id}`} prefetch={false} className="p-1 text-blue-500 hover:text-blue-700" title="Edit">
                         <Edit size={18} />
                       </Link>
                       <button

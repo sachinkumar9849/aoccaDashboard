@@ -43,7 +43,7 @@ export default function ExamDetailView() {
 
     const { data: exam, isLoading, isError } = useQuery<ExamDetail>({
         queryKey: ['exam', id],
-        queryFn: () => apiClient.request<ExamDetail>(`/exams/${id}`),
+        queryFn: ({ signal }) => apiClient.request<ExamDetail>(`/exams/${id}`, { signal }),
     });
 
     const formatDate = (dateString: string): string => {

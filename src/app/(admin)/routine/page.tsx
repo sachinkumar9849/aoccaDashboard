@@ -103,10 +103,10 @@ const RoutineListPageContent: React.FC = () => {
     // Fetch all classes across all types
     const { data: allClasses, isLoading: classesLoading } = useQuery<ClassItem[]>({
         queryKey: ["all-classes-for-routine"],
-        queryFn: async () => {
+        queryFn: async ({ signal }) => {
             const results = await Promise.all(
                 CLASS_TYPES.map((type) =>
-                    apiClient.request<ClassListResponse>(`/classes?type=${type}&status=true`)
+                    apiClient.request<ClassListResponse>(`/classes?type=${type}&status=true`, { signal })
                 )
             );
             return results.flatMap((r) => r.data);
@@ -171,9 +171,10 @@ const RoutineListPageContent: React.FC = () => {
     // Fetch routine dates for selected class
     const { data: routineDates, isLoading: datesLoading } = useQuery<RoutineDatesResponse>({
         queryKey: ["routine-dates", selectedClassId, fromDate, toDate],
-        queryFn: () =>
+        queryFn: ({ signal }) =>
             apiClient.request<RoutineDatesResponse>(
-                `/classes/${selectedClassId}/routine-dates?from=${fromDate}&to=${toDate}`
+                `/classes/${selectedClassId}/routine-dates?from=${fromDate}&to=${toDate}`,
+                { signal }
             ),
         enabled: !!selectedClassId,
     });
@@ -181,9 +182,10 @@ const RoutineListPageContent: React.FC = () => {
     // Fetch routine detail for expanded date
     const { data: routineDetail, isLoading: detailLoading } = useQuery<RoutineDetailResponse>({
         queryKey: ["routine-detail", selectedClassId, expandedDate],
-        queryFn: () =>
+        queryFn: ({ signal }) =>
             apiClient.request<RoutineDetailResponse>(
-                `/routine?class_management_id=${selectedClassId}&routine_date=${expandedDate}`
+                `/routine?class_management_id=${selectedClassId}&routine_date=${expandedDate}`,
+                { signal }
             ),
         enabled: !!selectedClassId && !!expandedDate,
     });
@@ -193,14 +195,14 @@ const RoutineListPageContent: React.FC = () => {
     // Fetch subjects (for mapping names and Edit Modal)
     const { data: subjectsData, isLoading: subjectsLoading } = useQuery<SubjectsResponse>({
         queryKey: ["subjects-for-routine-edit"],
-        queryFn: () => apiClient.request<SubjectsResponse>("/subjects?page=1&limit=100"),
+        queryFn: ({ signal }) => apiClient.request<SubjectsResponse>("/subjects?page=1&limit=100", { signal }),
     });
 
     // Fetch teachers (for mapping names and Edit Modal)
     const { data: teachers, isLoading: teachersLoading } = useQuery<Teacher[]>({
         queryKey: ["teachers-for-routine-edit"],
-        queryFn: () =>
-            apiClient.request<Teacher[]>("/toper-testimonial-team?type=teamTwo&status=published"),
+        queryFn: ({ signal }) =>
+            apiClient.request<Teacher[]>("/toper-testimonial-team?type=teamTwo&status=published", { signal }),
     });
 
     // Mutations

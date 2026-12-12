@@ -3,7 +3,6 @@ import { ThemeToggleButton } from "@/components/common/ThemeToggleButton";
 import UserDropdown from "@/components/header/UserDropdown";
 import { useSidebar } from "@/context/SidebarContext";
 import Image from "next/image";
-import Link from "next/link";
 import React, { useState, useEffect, useRef } from "react";
 import logoPng from "@/app/image/logo.png"
 
@@ -83,7 +82,7 @@ const AppHeader: React.FC = () => {
             {/* Cross Icon */}
           </button>
 
-          <Link href="http://156.67.104.182:3003" target="_" className="lg:hidden">
+          <a href="http://156.67.104.182:3003" target="_blank" rel="noopener noreferrer" className="lg:hidden">
             <Image
               width={154}
               height={32}
@@ -98,7 +97,7 @@ const AppHeader: React.FC = () => {
               src="./images/logo/logo-dark.svg"
               alt="Logo"
             />
-          </Link>
+          </a>
 
           <button
             onClick={toggleApplicationMenu}
@@ -128,7 +127,7 @@ const AppHeader: React.FC = () => {
             } items-center justify-between w-full gap-4 px-5 py-4 lg:flex shadow-theme-md lg:justify-end lg:px-0 lg:shadow-none`}
         >
           <div className="flex items-center gap-2 2xsm:gap-3">
-            <Link className="visitWebsite" target="_" prefetch href="https://aoc.edu.np">Visit Website</Link>
+            <a className="visitWebsite" target="_blank" rel="noopener noreferrer" href="https://aoc.edu.np">Visit Website</a>
             {/* <!-- Dark Mode Toggler --> */}
             <ThemeToggleButton />
             {/* <!-- Dark Mode Toggler --> */}

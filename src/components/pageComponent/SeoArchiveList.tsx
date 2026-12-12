@@ -18,7 +18,7 @@ interface ArchiveRow {
 const SeoArchiveList: React.FC = () => {
     const { data, isLoading, isError, error } = useQuery<SeoArchivePage[]>({
         queryKey: ["seo-archive"],
-        queryFn: () => apiClient.getArchiveSeoList() as Promise<SeoArchivePage[]>,
+        queryFn: ({ signal }) => apiClient.getArchiveSeoList(signal) as Promise<SeoArchivePage[]>,
     });
 
     // `GET /seo/archive` only returns rows that have already been saved, so join
@@ -120,6 +120,7 @@ const SeoArchiveList: React.FC = () => {
                                 <td className="py-3 px-6">
                                     <Link
                                         href={`/seo-archive/${row.slug}`}
+                                        prefetch={false}
                                         className="p-1 text-blue-500 hover:text-blue-700 inline-flex"
                                         title="Edit"
                                     >

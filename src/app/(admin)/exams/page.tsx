@@ -112,7 +112,7 @@ const ExamListContent: React.FC = () => {
 
     const { data, isLoading, isError, error } = useQuery<ExamResponse>({
         queryKey: ['exams', page, limit, selectedClassId, selectedExamType],
-        queryFn: () => apiClient.request<ExamResponse>(`/exams?${queryParams.toString()}`),
+        queryFn: ({ signal }) => apiClient.request<ExamResponse>(`/exams?${queryParams.toString()}`, { signal }),
         // Only fetch when classId is present, or if you want to support no-classId depending on backend API
         enabled: true
     });
@@ -224,6 +224,7 @@ const ExamListContent: React.FC = () => {
 
                                                     <Link
                                                         href={`/exams/${item.id}/edit`}
+                                                        prefetch={false}
                                                         className="inline-flex items-center justify-center w-12 h-8 text-orange-600 bg-orange-50 hover:bg-orange-100 hover:text-orange-800 rounded-md transition-colors text-xs font-medium"
                                                         title="Edit Exam"
                                                     >
@@ -231,6 +232,7 @@ const ExamListContent: React.FC = () => {
                                                     </Link>
                                                     <Link
                                                         href={`/exams/${item.id}/results`}
+                                                        prefetch={false}
                                                         className="inline-flex items-center justify-center p-2 text-purple-600 bg-purple-50 hover:bg-purple-100 hover:text-purple-800 rounded-md transition-colors"
                                                         title="Manage Results"
                                                     >

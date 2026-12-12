@@ -41,7 +41,7 @@ const GalleryList: React.FC = () => {
 
   const { data, isLoading, isError, error } = useQuery<NewsBlog[]>({
     queryKey: ['gallery-list'],
-    queryFn: () => apiClient.request<NewsBlog[]>('/toper-testimonial-team?type=gallery')
+    queryFn: ({ signal }) => apiClient.request<NewsBlog[]>('/toper-testimonial-team?type=gallery', { signal })
   });
 
   // delete function 
@@ -161,7 +161,7 @@ const GalleryList: React.FC = () => {
                   </td>
                   <td className="py-3 px-6">
                     <div className="flex gap-2">
-                      <Link href={`/gallery-list/${item.id}`} className="p-1 text-blue-500 hover:text-blue-700" title="Edit">
+                      <Link href={`/gallery-list/${item.id}`} prefetch={false} className="p-1 text-blue-500 hover:text-blue-700" title="Edit">
                         <Edit size={18} />
                       </Link>
                       <button

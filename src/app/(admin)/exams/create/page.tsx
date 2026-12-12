@@ -49,7 +49,7 @@ export default function CreateExam() {
     // The prompt says GET /subjects?page=1&limit=10, assuming we might need more or it's just an example
     const { data: subjectsData } = useQuery({
         queryKey: ['subjects', 'all'],
-        queryFn: () => apiClient.request<{ data: Subject[] }>('/subjects?page=1&limit=100')
+        queryFn: ({ signal }) => apiClient.request<{ data: Subject[] }>('/subjects?page=1&limit=100', { signal })
     });
     const allSubjects = subjectsData?.data || [];
 

@@ -55,13 +55,13 @@ export default function EditExam() {
     // Fetch existing exam
     const { data: exam, isLoading: isExamLoading } = useQuery<ExamDetail>({
         queryKey: ['exam', id],
-        queryFn: () => apiClient.request<ExamDetail>(`/exams/${id}`),
+        queryFn: ({ signal }) => apiClient.request<ExamDetail>(`/exams/${id}`, { signal }),
     });
 
     // Fetch all subjects
     const { data: subjectsData } = useQuery({
         queryKey: ['subjects', 'all'],
-        queryFn: () => apiClient.request<{ data: Subject[] }>('/subjects?page=1&limit=100')
+        queryFn: ({ signal }) => apiClient.request<{ data: Subject[] }>('/subjects?page=1&limit=100', { signal })
     });
     const allSubjects = subjectsData?.data || [];
 

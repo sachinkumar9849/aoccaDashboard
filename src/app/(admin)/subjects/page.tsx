@@ -31,7 +31,7 @@ const SubjectList: React.FC = () => {
 
     const { data, isLoading, isError, error } = useQuery<SubjectResponse>({
         queryKey: ['subjects', page, limit],
-        queryFn: () => apiClient.request<SubjectResponse>(`/subjects?page=${page}&limit=${limit}`)
+        queryFn: ({ signal }) => apiClient.request<SubjectResponse>(`/subjects?page=${page}&limit=${limit}`, { signal })
     });
 
     const formatDate = (dateString: string): string => {
@@ -106,7 +106,7 @@ const SubjectList: React.FC = () => {
                                     </td>
                                     <td className="py-3 px-6 text-right">
                                         <div className="flex justify-end gap-2">
-                                            <Link href={`/subjects/${item.id}`} className="p-1 text-blue-500 hover:text-blue-700" title="Edit">
+                                            <Link href={`/subjects/${item.id}`} prefetch={false} className="p-1 text-blue-500 hover:text-blue-700" title="Edit">
                                                 <Edit size={18} />
                                             </Link>
                                         </div>

@@ -40,7 +40,7 @@ const PopupEdit: React.FC = () => {
 
   const { data: popup, isLoading, isError, error } = useQuery<PopupItem>({
     queryKey: ["popup-detail", popupId],
-    queryFn: () => apiClient.getPopupById(popupId),
+    queryFn: ({ signal }) => apiClient.getPopupById(popupId, signal),
     enabled: !!popupId,
   });
 
